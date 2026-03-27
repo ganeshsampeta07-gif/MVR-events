@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RVM EVENTS - Your Dream Event, Our Responsibility</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">RVM <span class="gold-text">EVENTS</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#events">Events</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" id="admin-login-link">Admin Login</a></li>
+            </ul>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content fade-in">
+            <h1>RVM <span class="gold-text">EVENTS</span></h1>
+            <p class="tagline">"Your Dream Event, Our Responsibility"</p>
+            <a href="#events" class="btn btn-gold glow hover-zoom">Explore Events</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Events Section -->
+        <section id="events" class="section">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Our <span class="gold-text">Events</span></h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="grid" id="events-grid">
+                    <!-- Events loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Event <span class="gold-text">Gallery</span></h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="grid gallery-grid" id="gallery-grid">
+                    <!-- Gallery loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section bg-dark">
+            <div class="container">
+                <div class="section-title fade-in">
+                    <h2>Contact <span class="gold-text">Us</span></h2>
+                    <div class="underline"></div>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-info fade-in">
+                        <h3>Get in Touch</h3>
+                        <p>We're ready to make your dream event a reality.</p>
+                        <div class="info-item">
+                            <i class="fas fa-phone gold-text"></i>
+                            <span>9177545582</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope gold-text"></i>
+                            <span>maneeshrock786@gmail.com</span>
+                        </div>
+                    </div>
+                    <form class="contact-form fade-in" id="contact-form">
+                        <input type="text" id="contact-name" placeholder="Name" required>
+                        <input type="tel" id="contact-phone" placeholder="Phone" required>
+                        <input type="email" id="contact-email" placeholder="Email" required>
+                        <input type="text" id="contact-event" placeholder="Event Type" required>
+                        <textarea id="contact-msg" rows="5" placeholder="Message" required></textarea>
+                        <button type="submit" class="btn btn-gold glow">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="owner-profile fade-in">
+                <div class="owner-img-wrapper">
+                    <img src="" alt="Owner" id="display-owner-img" class="owner-img">
+                </div>
+                <h3 id="display-owner-name">ANUMALA MANEESH</h3>
+                <p class="owner-title" id="display-owner-title">Founder of RVM EVENTS</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 RVM EVENTS &ndash; All Rights Reserved to &nbsp;ANUMALA MANEESH &nbsp;&nbsp;</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/9177545582" target="_blank" class="float-wa glow">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="gold-text">Book <span id="booking-event-title"
+                    style="color:white; font-family:'Montserrat', sans-serif;">Event</span></h2>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label>Event Type</label>
+                    <input type="text" id="book-event-type" readonly required>
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="book-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="book-phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Event Date</label>
+                    <input type="date" id="book-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="book-location" required>
+                </div>
+                <button type="submit" class="btn btn-gold glow btn-block">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close-modal">&times;</span>
+            <h2 class="gold-text text-center" style="margin-bottom: 20px;">Admin Login</h2>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="admin-user" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="admin-pass" required>
+                        <i class="fas fa-eye" id="toggle-password"></i>
+                    </div>
+                </div>
+                <p id="admin-error" class="error-text" style="display: none; color: #ff4a4a; margin-bottom: 15px;">
+                    Invalid credentials</p>
+                <button type="submit" class="btn btn-gold glow btn-block">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="admin-dashboard-modal" class="modal">
+        <div class="modal-content admin-dashboard"
+            style="max-width: 800px; width: 95%; max-height: 90vh; overflow-y: auto;">
+            <span class="close-modal" id="close-admin">&times;</span>
+            <h2 class="gold-text mb-4">Admin Dashboard</h2>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-target="admin-events">Manage Events</button>
+                <button class="admin-tab" data-target="admin-gallery">Manage Gallery</button>
+                <button class="admin-tab" data-target="admin-bookings">View Bookings</button>
+                <button class="admin-tab" data-target="admin-owner">Owner Profile</button>
+                <button class="btn btn-outline" id="admin-logout"
+                    style="margin-left:auto; padding:5px 15px; font-size: 0.8rem;">Logout</button>
+            </div>
+
+            <!-- Manage Events -->
+            <div id="admin-events" class="admin-panel active">
+                <h3>Add / Edit Event</h3>
+                <br>
+                <form id="admin-event-form" class="mb-4">
+                    <input type="hidden" id="edit-event-id">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Event Name</label>
+                            <input type="text" id="new-event-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Event Image Source</label>
+                            <div class="image-upload-wrapper">
+                                <input type="url" id="event-url" placeholder="Paste URL here">
+                                <div class="or-text">OR</div>
+                                <input type="file" id="event-file" accept="image/*">
+                            </div>
+                            <img id="event-preview" src="" alt="Preview" class="image-preview" style="display:none;">
+                            <input type="hidden" id="new-event-image" required>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-gold glow" id="save-event-btn">Add Event</button>
+                        <button type="button" class="btn btn-outline" id="cancel-edit-btn"
+                            style="display:none;">Cancel</button>
+                    </div>
+                </form>
+
+                <h3>Current Events</h3>
+                <br>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-events-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Manage Gallery -->
+            <div id="admin-gallery" class="admin-panel" style="display:none;">
+                <h3>Add New Photo</h3>
+                <br>
+                <form id="admin-gallery-form" class="mb-4">
+                    <div class="form-group">
+                        <label>Gallery Image Source</label>
+                        <div class="image-upload-wrapper">
+                            <input type="url" id="gallery-url" placeholder="Paste URL here">
+                            <div class="or-text">OR</div>
+                            <input type="file" id="gallery-file" accept="image/*">
+                        </div>
+                        <img id="gallery-preview" src="" alt="Preview" class="image-preview" style="display:none;">
+                        <input type="hidden" id="new-gallery-image" required>
+                    </div>
+                    <button type="submit" class="btn btn-gold glow">Add Photo</button>
+                </form>
+
+                <h3>Gallery Photos</h3>
+                <br>
+                <div class="grid" id="admin-gallery-list"
+                    style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px;">
+                    <!-- populated by js -->
+                </div>
+            </div>
+
+            <!-- Owner Profile -->
+            <div id="admin-owner" class="admin-panel" style="display:none;">
+                <h3>Update Owner Profile</h3>
+                <br>
+                <form id="admin-owner-form" class="mb-4">
+                    <div class="form-group">
+                        <label>Owner Name</label>
+                        <input type="text" id="edit-owner-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Owner Title</label>
+                        <input type="text" id="edit-owner-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Owner Image Source</label>
+                        <div class="image-upload-wrapper">
+                            <input type="url" id="owner-url" placeholder="Paste URL here">
+                            <div class="or-text">OR</div>
+                            <input type="file" id="owner-file" accept="image/*">
+                        </div>
+                        <img id="owner-preview" src="" alt="Preview" class="image-preview" style="display:none;">
+                        <input type="hidden" id="edit-owner-image" required>
+                    </div>
+                    <button type="submit" class="btn btn-gold glow">Save Profile</button>
+                </form>
+            </div>
+
+            <!-- View Bookings -->
+            <div id="admin-bookings" class="admin-panel" style="display:none;">
+                <h3>Booking Requests</h3>
+                <br>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date/Time</th>
+                                <th>Event Type</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Event Date</th>
+                                <th>Location</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-bookings-list"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
